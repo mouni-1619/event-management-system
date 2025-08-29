@@ -26,6 +26,7 @@
 		<module>discovery-service</module>
 		<module>config-server</module>
 		<module>auth-service</module>
+		<module>organizer-service</module>
 	</modules>
 	<dependencyManagement>
 		<dependencies>

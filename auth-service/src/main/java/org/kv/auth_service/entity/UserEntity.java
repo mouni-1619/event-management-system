@@ -31,10 +31,15 @@ public class UserEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role;
+    private Role role=Role.USER;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private UserStatus status;
+    private UserStatus status=UserStatus.ACTIVE;
+    @PrePersist
+    public void prePersist() {
+        if (role == null) role = Role.USER;
+        if (status == null) status = UserStatus.ACTIVE;
+    }
 
 }
